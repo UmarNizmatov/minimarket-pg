@@ -2,9 +2,10 @@ import { pool } from "../config/db.js";
 import MyError from "../utils/customError.js";
 
 const productService = {
-  getProductById: async (query) => {
+  getProductById: async (id) => {
+    if (!Number.isInteger(id)) throw new MyError(400, "Id should be Integer");
     const product = await pool.query("SELECT * FROM products WHERE id=$1", [
-      query.id,
+      id,
     ]);
     if (!product.length) throw new MyError(404, "Product Not found");
     return product.rows[0];

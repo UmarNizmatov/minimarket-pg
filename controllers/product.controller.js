@@ -11,7 +11,7 @@ const getAllProducts = async (req, res, next) => {
 };
 const getProductById = async (req, res, next) => {
   try {
-    const product = await productService.getProductById(req.params.id);
+    const product = await productService.getProductById(+req.params.id);
     return myResponse(res, 200, "Product by id", product);
   } catch (error) {
     next(error);
@@ -28,7 +28,7 @@ const createProduct = async (req, res, next) => {
 const updateProductById = async (req, res, next) => {
   try {
     const updated_product = await productService.updateProductById(
-      req.params.id,
+      +req.params.id,
       req.body,
     );
     return myResponse(res, 200, "Product updated", updated_product);
